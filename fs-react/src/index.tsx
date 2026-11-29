@@ -42,6 +42,7 @@ import MaximizeButton from "app/ui/search-bar/maximize-button";
 import CreateArticleLink from "app/ui/search-bar/create_article";
 import HeaderExtensionPoint from "app/extensions/header_ep";
 import ExportSearchAsQuery from "app/ui/search-bar/export_search_as_query";
+import ExportSearchAsCsv from "app/ui/search-bar/export_search_as_csv";
 
 const browserWindow = window as any;
 const isInWikiContext = !!browserWindow.mw;
@@ -82,7 +83,7 @@ function App() {
     );
 
     const headerControlsOrder = wikiContext.config.fs2gHeaderControlOrder.calculatePermutation(
-        ['sortView', 'searchView', 'saveSearchLink', 'createArticleLink', 'exportQueryLinks', 'categoryDropDown']
+        ['sortView', 'searchView', 'saveSearchLink', 'createArticleLink', 'exportQueryLinks', 'exportSearchAsCsv', 'categoryDropDown']
     );
     const facetControlsOrder = wikiContext.config.fs2gFacetControlOrder.calculatePermutation(
         ['sortView', 'selectedFacetLabel', 'selectedFacetView', 'selectedCategoryView', 'removeAllFacets', 'divider',
@@ -128,6 +129,10 @@ function App() {
                                            searchStateDocument={searchStateDocument}/>,
                         <ExportSearchAsQuery key={'exportSearchLinks'}
                                              documentQuery={currentDocumentQuery}
+                        />,
+                        <ExportSearchAsCsv key={'exportSearchAsCsv'}
+                                           documentQuery={currentDocumentQuery}
+                                           client={client}
                         />,
                         <CategoryDropdown key={'categoryView'}
                                           documentQuery={currentDocumentQuery}

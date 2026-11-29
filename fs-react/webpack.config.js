@@ -59,7 +59,12 @@ module.exports = {
         context: ['/sample-group-hierarchy'],
         target: 'http://localhost/mediawiki/dev/rest.php',
         changeOrigin: true,
-      }
+      },
+      {
+         context: ['/export-as-csv'],
+         target: 'http://localhost/mediawiki/dev/rest.php/FacetedSearch2/v1/proxy',
+         changeOrigin: true,
+      },
     ],
   }
 };

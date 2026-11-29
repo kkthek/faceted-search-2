@@ -90,7 +90,7 @@ function setConfigForDevContext(): void
         $fs2gExtraPropertiesToRequest[] = new Property("Diqa import fullpath", Datatype::STRING);
     }
 
-    $fs2gHeaderControlOrder = [  'searchView', 'sortView', 'categoryDropDown', 'saveSearchLink', 'createArticleLink', 'exportQueryLinks' ];
+    $fs2gHeaderControlOrder = [  'searchView', 'sortView', 'categoryDropDown', 'saveSearchLink', 'createArticleLink', 'exportQueryLinks', 'exportSearchAsCsv' ];
     $fs2gFacetControlOrder = ['selectedFacetLabel', 'selectedFacetView', 'selectedCategoryView', 'removeAllFacets', 'divider',
         'facetView', 'categoryView', 'categoryDropDown', 'categoryTree', 'sortView'];
 
@@ -157,6 +157,14 @@ function setConfigForDevContext(): void
 
     global $fs2gExportLinkFormats;
     $fs2gExportLinkFormats = ['json', 'csv', 'rdf'];
+
+    global $fs2gExportConfiguration;
+    $fs2gExportConfiguration = [
+
+        '' => ['Has age', 'Was born', 'Has name'],
+        'Employee' => ['Has age'],
+        'Pensionist' => [ 'Was born', 'Has name']
+    ];
 // -------------------------------------------------------
 
     if (file_exists(__DIR__ . '/env.php')) {

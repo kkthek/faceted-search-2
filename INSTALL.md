@@ -231,6 +231,18 @@ $fs2gDateTimePropertyClusters['Released on'] = [
 - **Default:** `[]`
 - Shows export links in the specified formats: json, csv, rdf, rss. (Note: It is not possible to include fulltext filters in the export links because the SMW backend does not support them.)
 
+### `ExportConfiguration`
+- **Default:** `[]`
+- A list of category to property mappings. If a category is selected, only the properties listed here are exported as CSV. The empty category name is used if no category is selected.
+- Example:
+ ```
+ [
+     'Category1' => ['Property1', 'Property2'],
+     'Category2' => ['Property1', 'Property3'],
+     '' => ['Property3', 'Property4']
+ ]
+ ```
+
 ### `HeaderControlOrder`
 - **Default:** `["sortView", "searchView", "saveSearchLink", "createArticleLink"]`
 - Defines the display order of controls in the search header area.
