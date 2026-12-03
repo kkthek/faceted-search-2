@@ -5,7 +5,7 @@
 * PHP 8.3.x or higher
 * Composer
 * MediaWiki 1.43.x (LTS)
-* SMW 6.x (optional)
+* SMW 7.x (optional)
 * Apache SOLR server v8.30+ or ElasticSearch v9.0+
 
 
