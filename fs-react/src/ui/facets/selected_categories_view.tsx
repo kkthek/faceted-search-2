@@ -13,7 +13,7 @@ function SelectedCategoriesView(prop: {
     eventHandler: EventHandler
 }) {
     const wikiContext = useContext(WikiContext);
-    const showCategories = wikiContext.config['fs2gShowCategories'];
+    const showCategories = wikiContext.config['fs2gShowCategories'] || wikiContext.config['fs2gShowCategoryTree'];
     if (!prop.searchStateDocument || !showCategories) return;
 
     const query = prop.searchStateDocument.query;
