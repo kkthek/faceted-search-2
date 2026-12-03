@@ -11,6 +11,7 @@ import {FacetsQuery} from "app/common/request/facets_query";
 import {FacetResponse} from "app/common/response/facet_response";
 import {CategoryNode} from "app/common/response/category_node";
 import {Document} from "app/common/response/document";
+import downloadURL from "app/util/file_utils";
 
 const HTTP_REQUEST_OPTIONS: any = {
     method: "POST",
@@ -32,8 +33,8 @@ class Client {
     private readonly baseUrl: string;
     private readonly noAbort: boolean;
 
-    private oldDocumentSearchAbort: AbortController;
-    private oldFacetSearchAbort: AbortController;
+    private oldDocumentSearchAbort: AbortController | undefined;
+    private oldFacetSearchAbort: AbortController | undefined;
 
     constructor(url: string, noAbort = false) {
         this.baseUrl = url;
@@ -53,7 +54,7 @@ class Client {
         await this.handleErrorIfAny(response);
         const deserializer = new TypedJSON(DocumentsResponse);
         const json = await response.json();
-        return deserializer.parse(json);
+        return deserializer.parse(json) as DocumentsResponse;
     }
 
     async getDocumentById(id: string): Promise<Document> {
@@ -64,7 +65,7 @@ class Client {
         await this.handleErrorIfAny(response);
         const deserializer = new TypedJSON(Document);
         const json = await response.json();
-        return deserializer.parse(json);
+        return deserializer.parse(json) as Document;
     }
 
     async searchFacets(query: FacetsQuery): Promise<FacetResponse> {
@@ -80,7 +81,7 @@ class Client {
         await this.handleErrorIfAny(response);
         const deserializer = new TypedJSON(FacetResponse);
         const json = await response.json();
-        return deserializer.parse(json);
+        return deserializer.parse(json) as FacetResponse;
     }
 
     async getCategoryTree(): Promise<CategoryNode> {
@@ -90,7 +91,7 @@ class Client {
         await this.handleErrorIfAny(response);
         const deserializer = new TypedJSON(CategoryNode);
         const json = await response.json();
-        return deserializer.parse(json);
+        return deserializer.parse(json) as CategoryNode;
     }
 
     async postCustomEndpointJson(url: string): Promise<any> {
@@ -107,6 +108,28 @@ class Client {
         });
         await this.handleErrorIfAny(response);
         return await response.blob();
+    }
+
+    async exportAsCsv(query: DocumentQuery, filename: string = 'search_export.csv'): Promise<void> {
+        if (this.oldDocumentSearchAbort && !this.noAbort) {
+            this.oldDocumentSearchAbort.abort();
+        }
+        this.oldDocumentSearchAbort = new AbortController();
+        const response = await fetch(this.baseUrl + "/export-as-csv?filename=" + encodeURIComponent(filename), {
+            ...HTTP_REQUEST_JSON_OPTIONS,
+            body: JSON.stringify(query),
+            signal: this.oldDocumentSearchAbort.signal
+        });
+        await this.handleErrorIfAny(response);
+
+        const blob = await response.blob();
+        const objectUrl = URL.createObjectURL(blob);
+        try {
+            downloadURL(objectUrl, filename);
+        } finally {
+            // give the browser a moment to start the download before releasing the blob
+            setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+        }
     }
 
     async getSettingsForDevContext(): Promise<any> {

@@ -49,11 +49,13 @@ unset($options);
 
 require COMPOSER_INSTALL;
 
+use DIQA\FacetedSearch2\Endpoints\GetCSVExportEndpoint;
 use DIQA\FacetedSearch2\Model\Request\DocumentQuery;
 use DIQA\FacetedSearch2\Model\Request\FacetQuery;
 use DIQA\FacetedSearch2\Model\Request\DocumentByIdQuery;
 use DIQA\FacetedSearch2\Model\Response\CategoryNode;
 use DIQA\FacetedSearch2\ConfigTools;
+use DIQA\FacetedSearch2\Utils\DocumentsResponseCsvSerializer;
 
 require_once 'dev-config.php';
 setConfigForDevContext();
@@ -89,6 +91,15 @@ try {
             ['from' => 'Unemployed', 'to' => NULL, 'from_displaytitle' => 'Unemployed', 'to_displaytitle' => NULL ]
         ]);
         echo json_encode($tree);
+    } else if (str_contains($url, '/FacetedSearch2/v1/proxy/export-as-csv')) {
+        $query = DocumentQuery::fromJson($entityBody);
+        $documentResponse = $client->requestDocuments($query);
+        $propertiesToExport = ConfigTools::getExportedCsvProperties($query);
+        $serializer = new DocumentsResponseCsvSerializer($propertiesToExport);
+        $csv = $serializer->serialize($documentResponse);
+        header("Content-Disposition:attachment; filename=\"csv-export.csv\"");
+        header("Content-Type:text/plain");
+        echo $csv;
     } else {
         throw new Exception("endpoint '$url' not supported", 400);
     }

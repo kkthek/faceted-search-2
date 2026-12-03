@@ -64,7 +64,12 @@ module.exports = {
         context: ['/api.php'],
         target: 'http://localhost/mediawiki/dev',
         changeOrigin: true,
-      }
+      },
+      {
+         context: ['/export-as-csv'],
+         target: 'http://localhost/mediawiki/dev/rest.php/FacetedSearch2/v1/proxy',
+         changeOrigin: true,
+      },
     ],
   }
 };
