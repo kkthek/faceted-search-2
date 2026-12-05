@@ -53,5 +53,9 @@ export class WikiContextAccessor {
             globals
         );
     }
+
+    static empty() {
+        return new WikiContextAccessor({}, {}, '', () => '', null);
+    }
 }
 

@@ -8,11 +8,16 @@ export class FacetResponse {
     @jsonArrayMember(PropertyValueCount)
     valueCounts: PropertyValueCount[];
 
-    getPropertyValueCount(property: Property): PropertyValueCount {
+
+    constructor() {
+        this.valueCounts = [];
+    }
+
+    getPropertyValueCount(property: Property): PropertyValueCount | null {
         if (!this.valueCounts) {
             return null;
         }
-        return this.valueCounts.findFirst((e) => e.property.title === property.title);
+        return this.valueCounts.findFirst((e: PropertyValueCount) => e.property.title === property.title);
     }
 
     isEmpty() {

@@ -11,7 +11,7 @@ import ConfigUtils from "app/util/config_utils";
 
 function FacetViewCategory( prop: {
     categoryTitle: string,
-    categoryFacetCount: CategoryFacetCount|null,
+    categoryFacetCount: CategoryFacetCount,
     selectedCategories: string[],
     eventHandler: EventHandler
 }) {

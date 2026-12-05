@@ -20,7 +20,7 @@ const RequestLoader = (prop: {
 }) => {
 
     const wikiContext = useContext(WikiContext);
-    const [loadPromise, setLoadPromise] = useState<Promise<any>>(null);
+    const [loadPromise, setLoadPromise] = useState<Promise<any>>();
     const [openConfirm, setOpenConfirm] = useState<ConfirmDialogState>({ open: false});
     const [openAlert, setOpenAlert] = useState<AlertDialogState>({open: false});
 

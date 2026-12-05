@@ -14,7 +14,7 @@ function SearchResult(prop: { doc: Document, client: Client}) {
 
     const classNames = getCssClasses(prop.doc);
 
-    let snippet = prop.doc.highlighting;
+    let snippet = prop.doc.highlighting ?? '';
     if (snippet.length > 500) {
         snippet = snippet.substring(0, 500)+'...';
     }

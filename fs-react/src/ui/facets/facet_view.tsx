@@ -14,6 +14,7 @@ import FacetExtensionPoint from "app/extensions/facet_ep";
 import CustomTreeItem from "app/custom_ui/custom_tree_item";
 import FacetWithCount from "app/ui/common/facet_with_count";
 import DateRangeDialog from "app/ui/date-dialog/date_range_dialog";
+import {FacetResponse} from "app/common/response/facet_response";
 
 
 function FacetView(prop: {
@@ -108,18 +109,18 @@ function FacetView(prop: {
                                  eventHandler={prop.eventHandler}
             />
         </SimpleTreeView>
-        {createPortal(<FacetOrDialog open={openOrDialog.open}
+        {createPortal(<FacetOrDialog open={openOrDialog?.open ?? false}
                                      client={prop.client}
                                      handleClose={handleCloseFacetOrDialog}
-                                     facetResponse={openOrDialog.facetResponse}
+                                     facetResponse={openOrDialog?.facetResponse ?? new FacetResponse()}
                                      baseQuery={prop.searchStateDocument.query}
-                                     property={openOrDialog.property}
+                                     property={openOrDialog?.property ?? null}
                                      eventHandler={prop.eventHandler}
         />, document.body)}
         {createPortal(<DateRangeDialog open={openDateRangeDialog.open}
                                      handleClose={handleCloseFacetDateRangeDialog}
-                                     facetResponse={openDateRangeDialog.facetResponse}
-                                     property={openDateRangeDialog.property}
+                                     facetResponse={openDateRangeDialog?.facetResponse ?? new FacetResponse()}
+                                     property={openDateRangeDialog?.property ?? null}
                                      eventHandler={prop.eventHandler}
         />, document.body)}
 

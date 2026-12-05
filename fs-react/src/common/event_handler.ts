@@ -172,7 +172,7 @@ class EventHandler {
 
     }
 
-    onRemovePropertyFacet(propertyFacet: PropertyFacet, facetValue: FacetValue = null) {
+    onRemovePropertyFacet(propertyFacet: PropertyFacet, facetValue: FacetValue|null = null) {
 
         this.currentDocumentsQueryBuilder
             .withOffset(0)
@@ -269,9 +269,10 @@ class EventHandler {
         this.currentDocumentsQueryBuilder.clearAllFacets();
         this.currentFacetsQueryBuilder
             .clearAllRangeQueries()
-            .clearAllPropertyValueQueries()
-            .withPropertyValueQuery(QueryUtils.prepareTagCloudValueQuery(this.wikiContext));
-        
+            .clearAllPropertyValueQueries();
+
+        QueryUtils.addTagCloudValueQueryIfNecessary(this.wikiContext, this.currentFacetsQueryBuilder);
+
         this.updateExpandedFacets([]);
         this.setLoadPromise(Promise.all([
             this.updateDocuments(),
@@ -311,7 +312,7 @@ class EventHandler {
                 documentResponse: response,
                 query: documentQuery
             });
-        } catch (e) {
+        } catch (e: any) {
             if (e.name === 'AbortError') return;
             console.error("Request to backend failed");
             console.error(e);
@@ -329,7 +330,7 @@ class EventHandler {
                 facetsResponse: response,
                 query: facetsQuery
             });
-        } catch (e) {
+        } catch (e: any) {
             if (e.name === 'AbortError') return;
             console.error("Request to backend failed");
             console.error(e);

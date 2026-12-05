@@ -6,7 +6,7 @@ import {WikiContext} from "app/index";
 
 
 function WikiLink(prop: {
-    page: ElementWithURL
+    page: ElementWithURL|undefined
 }) {
     const wikiContext = useContext(WikiContext);
     if (!prop.page) return;

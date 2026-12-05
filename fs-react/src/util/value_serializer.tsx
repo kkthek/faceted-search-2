@@ -14,7 +14,7 @@ class ValueSerializer {
         return items.length > 0 ? items.reduce((prev, curr): any => [prev, delimiter, curr]) : '-';
     }
 
-    static getValues(pfv: PropertyFacetValues, itemPrefix = ''): ReactElement {
+    static getValues(pfv: PropertyFacetValues|null|undefined, itemPrefix = ''): ReactElement|undefined {
 
         if (!pfv) return;
         let items: ReactElement[];

@@ -7,7 +7,7 @@ import ValueSerializer from "app/util/value_serializer";
 
 
 const LoadProperties = function LoadProperties(prop: {
-    documentPromise: Promise<Document>
+    documentPromise?: Promise<Document>
 }) {
 
     if (!prop.documentPromise) return;

@@ -10,6 +10,11 @@ export class PropertyFacetCount implements Sortable<PropertyFacetCount> {
     @jsonMember(Number)
     count: number;
 
+    constructor(property: PropertyWithURL, count: number) {
+        this.property = property;
+        this.count = count;
+    }
+
     compareAlphabetically(that: PropertyFacetCount): number {
         return this.property.title.toLowerCase().localeCompare(that.property.title.toLowerCase());
     }

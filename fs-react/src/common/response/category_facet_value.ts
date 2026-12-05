@@ -4,11 +4,18 @@ import {ElementWithURL} from "app/common/datatypes";
 @jsonObject
 export class CategoryFacetValue implements ElementWithURL {
     @jsonMember(String)
-    category: string
+    category: string;
     @jsonMember(String)
-    displayTitle: string
+    displayTitle: string;
     @jsonMember(String)
-    url: string
+    url: string;
+
+
+    constructor(category: string, displayTitle: string, url: string) {
+        this.category = category;
+        this.displayTitle = displayTitle;
+        this.url = url;
+    }
 
     getDisplayTitle(): string {
         return this.displayTitle;

@@ -8,7 +8,7 @@ import EventHandler from "app/common/event_handler";
 import ConfigUtils from "app/util/config_utils";
 
 function NamespaceFacet(prop: {
-    namespaceFacetCount: NamespaceFacetCount | null,
+    namespaceFacetCount: NamespaceFacetCount,
 
 }) {
     const wikiContext = useContext(WikiContext);

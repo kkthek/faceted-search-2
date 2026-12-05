@@ -29,12 +29,13 @@ function DateRangeDialog(prop: {
     open: boolean,
     handleClose: () => void,
     facetResponse: FacetResponse,
-    property: Property,
+    property: Property|null,
     eventHandler: EventHandler
 
 }) {
-
-    const propertyValueCount = prop.facetResponse?.getPropertyValueCount(prop.property);
+    if (!prop.property) return;
+    const property = prop.property as Property;
+    const propertyValueCount = prop.facetResponse?.getPropertyValueCount(property);
     if (!propertyValueCount || propertyValueCount.values.length === 0) return;
 
     const first = propertyValueCount.values[0];
@@ -47,7 +48,7 @@ function DateRangeDialog(prop: {
 
     const onOK = function() {
 
-        const propertyFacet = new PropertyFacet(prop.property, [FacetValue.fromRange(range)]);
+        const propertyFacet = new PropertyFacet(property, [FacetValue.fromRange(range)]);
         prop.eventHandler.onValueClick(propertyFacet);
         prop.handleClose();
     }
@@ -75,12 +76,12 @@ function DateRangeDialog(prop: {
                             <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale={wikiContext.getLocale()}>
                             <DatePicker label={wikiContext.msg('fs-from')} value={dayjs(range.from)}
                                         onChange={(newValue) => {
-                                            setRange(new Range(newValue.toDate(), range.to))
+                                            setRange(new Range(newValue?.toDate() ?? range.from, range.to))
                                         }
                             } />
                             <DatePicker sx={{marginLeft: '10px'}} label={wikiContext.msg('fs-to')} value={dayjs(range.to)}
                                         onChange={(newValue) => {
-                                            setRange(new Range(range.from, newValue.toDate()))
+                                            setRange(new Range(range.from, newValue?.toDate() ?? range.to))
                                         }
                             } />
                             </LocalizationProvider>

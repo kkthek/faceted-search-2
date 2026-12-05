@@ -22,7 +22,7 @@ function CategoryTree(prop: {
     const wikiContext = useContext(WikiContext);
     if (!wikiContext.config['fs2gShowCategoryTree']) return;
 
-    const [categoryTree, setCategoryTree] = useState<[CategoryNode, CategoryNode]>([null, null]);
+    const [categoryTree, setCategoryTree] = useState<[CategoryNode|undefined, CategoryNode|undefined]>([undefined, undefined]);
     const [expandedNodes, setExpandedNodes] = useState<string[]>([]);
     const [filterText, setFilterText] = useState('');
     const debouncedFilterText = useDebounce(filterText, TYPING_DELAY);
@@ -40,10 +40,11 @@ function CategoryTree(prop: {
         } else {
 
             const newFilteredTree = fullTree
-                .filterForCategories(categories)
+                ?.filterForCategories(categories)
                 .filterForText(debouncedFilterText);
+
             setCategoryTree([newFilteredTree, fullTree]);
-            setExpandedNodes(newFilteredTree.getNodeItemIds());
+            setExpandedNodes(newFilteredTree?.getNodeItemIds() ?? []);
 
         }
     }, [categories.toString(), debouncedFilterText]);

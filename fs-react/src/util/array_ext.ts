@@ -1,12 +1,12 @@
 declare global {
     interface Array<T> {
         createUniqueArray(getKey?: (e: T) => string): Array<T>;
-        findFirst<T>(predicate: (e: T) => boolean): T;
-        removeFirst<T>(predicate: (e: T) => boolean): T;
-        replaceFirst<T>(predicate: (e: T) => boolean, replacement: T): T;
-        removeAll<T>(predicate: (e: T) => boolean): void;
+        findFirst(predicate: (e: T) => boolean): T
+        removeFirst(predicate: (e: T) => boolean): T;
+        replaceFirst(predicate: (e: T) => boolean, replacement: T): T;
+        removeAll(predicate: (e: T) => boolean): void;
         containsOrEmpty(value: T): boolean;
-        splitArray2NTuples<T>(size: number): T[][];
+        splitArray2NTuples(size: number): T[][];
         reorder(order: number[]) : T[];
         intersect(getKey: (e: T) => string, keyArrayToIntersect: string[]): T[];
         calculatePermutation(defaultOrder: string[]): number[];
@@ -14,32 +14,30 @@ declare global {
     }
 }
 
-Array.prototype.createUniqueArray = function <T>(getKey: (e: T) => string = c=> c.toString()): T[] {
-
-    let mapObj = new Map()
-    let result: T[]  = [];
-    this.forEach((v: T) => {
-        let prevValue = mapObj.get(getKey(v))
-        if(!prevValue){
-            mapObj.set(getKey(v), v);
+Array.prototype.createUniqueArray = function<T>(this: T[], getKey: (e: T) => string = c => String(c)): T[] {
+    const seen = new Set<string>();
+    const result: T[] = [];
+    this.forEach(v => {
+        const key = getKey(v);
+        if (!seen.has(key)) {
+            seen.add(key);
             result.push(v);
         }
-    })
+    });
     return result;
-}
+};
 
 Array.prototype.last = function() {
     return this.length > 0 ? this[this.length - 1] : null;
-}
+};
 
-Array.prototype.findFirst = function<T>(predicate: (e: T) => boolean): T {
-    const arr = this.filter((el: T) => predicate(el));
-    return (arr.length > 0) ? arr[0] : null;
-}
+Array.prototype.findFirst = function<T>(this: T[], predicate: (e: T) => boolean): T | null {
+    return this.find(predicate) ?? null;
+};
 
-Array.prototype.removeFirst = function<T>(predicate: (e: T) => boolean): T {
+Array.prototype.removeFirst = function<T>(this: T[], predicate: (e: T) => boolean): T | null {
     let index = -1;
-    let found;
+    let found: T | null = null;
     for(let i = 0; i < this.length;i++) {
         if (predicate(this[i])) {
             index = i;
@@ -53,11 +51,11 @@ Array.prototype.removeFirst = function<T>(predicate: (e: T) => boolean): T {
         return found;
     }
     return null;
-}
+};
 
-Array.prototype.replaceFirst = function<T>(predicate: (e: T) => boolean, replacement: T): T {
+Array.prototype.replaceFirst = function<T>(this: T[], predicate: (e: T) => boolean, replacement: T): T | null {
     let index = -1;
-    let found;
+    let found: T | null = null;
     for(let i = 0; i < this.length;i++) {
         if (predicate(this[i])) {
             index = i;
@@ -71,16 +69,16 @@ Array.prototype.replaceFirst = function<T>(predicate: (e: T) => boolean, replace
         return found;
     }
     return null;
-}
+};
 
 Array.prototype.removeAll = function<T>(predicate: (e: T) => boolean): void {
     // noinspection StatementWithEmptyBodyJS
     while (this.removeFirst(predicate) !== null);
-}
+};
 
 Array.prototype.containsOrEmpty = function<T>(value: T): boolean {
     return this.length === 0 || this.includes(value);
-}
+};
 
 Array.prototype.splitArray2NTuples = function<T>(size: number): T[][] {
     let results: T[][] = [];

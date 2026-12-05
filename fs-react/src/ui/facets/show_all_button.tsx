@@ -12,7 +12,7 @@ function ShowAllButton(prop: {
     property: Property,
     searchStateFacets: SearchStateFacet,
     eventHandler: EventHandler
-    propertyValueCount?: PropertyValueCount
+    propertyValueCount?: PropertyValueCount | null
 }) {
     const wikiContext = useContext(WikiContext);
 

@@ -8,10 +8,10 @@ import QueryUtils from "app/util/query_utils";
 
 export class DateRangeDialogInput {
     open: boolean;
-    property: Property;
-    facetResponse: FacetResponse;
+    property: Property | null;
+    facetResponse: FacetResponse | null;
 
-    constructor(open: boolean = false, property: Property = null, facetResponse: FacetResponse = null) {
+    constructor(open: boolean = false, property: Property|null = null, facetResponse: FacetResponse|null = null) {
         this.open = open;
         this.property = property;
         this.facetResponse = facetResponse;

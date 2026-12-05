@@ -18,7 +18,7 @@ class WikiContextAccessorMock extends WikiContextAccessor {
         const globals: any = {};
         globals.mwRestUrl = solrProxUrl;
         globals.mwApiUrl = solrProxUrl + '/api.php';
-        super(result.settings, result.options, "dummy user", null, globals);
+        super(result.settings, result.options, "dummy user", () => '', globals);
         this.langMap = result.lang;
         this.msg = this.msgFunction;
     }

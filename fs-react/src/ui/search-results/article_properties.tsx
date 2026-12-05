@@ -13,11 +13,14 @@ const ArticleProperties = function ArticleProperties(prop: {
     const wikiContext = useContext(WikiContext);
     const showArticleProperties = wikiContext.config['fs2gShowArticleProperties'];
     const articlePropertiesDiv = useRef<HTMLDivElement>(null);
-    const [documentPromise, setDocumentPromise] = useState<Promise<Document>>(null);
-    if (!showArticleProperties) return;
+    const [documentPromise, setDocumentPromise] = useState<Promise<Document>>();
+    if (!showArticleProperties) {
+        return;
+    }
 
     function handleExpandClick() {
         const div = articlePropertiesDiv.current;
+        if (!div) return;
         const visible = div.checkVisibility();
         div.style.display = visible ? 'none' : 'block';
         if (visible || documentPromise) return;

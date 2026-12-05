@@ -48,8 +48,8 @@ function FacetViewProperty(prop: {
     const filterTreeItem = <CustomTreeItem itemId={property.title+"-filter"}
                                          label={<FacetFilter eventHandler={prop.eventHandler}
                                                              searchStateFacets={prop.searchStateFacets}
-                                                             numberOfValues={propertyValueCount?.values.length}
-                                                             property={propertyValueCount?.property}
+                                                             numberOfValues={propertyValueCount?.values.length ?? 0}
+                                                             property={property}
 
                                          />}
     />;
@@ -69,7 +69,7 @@ function FacetViewProperty(prop: {
         } else if(property.isDateTimeProperty()) {
             return DateRangeIcon;
         }
-        return null;
+        return;
     }
     let action = () => {
         if (facetsWithOr) {

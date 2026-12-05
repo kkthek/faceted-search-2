@@ -1,9 +1,14 @@
 import {Document} from "app/common/response/document";
-import {Datatype, Order, Sortable, ValueType} from "app/common/datatypes";
+import {Datatype, Order, SearchStateDocument, SearchStateFacet, Sortable, ValueType} from "app/common/datatypes";
 import {Property} from "app/common/property";
 import {Sort} from "app/common/request/sort";
 import {MWTitle} from "app/common/mw_title";
 import {WikiContextAccessor} from "app/common/wiki_context";
+import {FacetResponse} from "app/common/response/facet_response";
+import {FacetsQuery} from "app/common/request/facets_query";
+import {DocumentsResponse} from "app/common/response/documents_response";
+import DocumentQueryBuilder from "app/common/query_builders/document_query_builder";
+import FacetQueryBuilder from "app/common/query_builders/facet_query_builder";
 
 class ConfigUtils {
 
@@ -113,6 +118,23 @@ class ConfigUtils {
     public static getNamespaceAsText(wikiContext: WikiContextAccessor, namespace: number) {
         const namespaces = wikiContext.config['wgFormattedNamespaces'];
         return namespaces[namespace] ?? '';
+    }
+
+    public static emptySearchStateDocument(): SearchStateDocument {
+        return {
+            documentResponse: new DocumentsResponse(),
+            query: new DocumentQueryBuilder()
+                .withSort(ConfigUtils.getSortByKeyOrDefault(''))
+                .build()
+        }
+    }
+
+    public static emptySearchStateFacet(): SearchStateFacet {
+        return {
+            facetsResponse: new FacetResponse(),
+            query: new FacetQueryBuilder()
+                .build()
+        }
     }
 }
 

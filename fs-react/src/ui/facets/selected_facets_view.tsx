@@ -7,6 +7,7 @@ import {SearchStateDocument, SearchStateFacet} from "app/common/datatypes";
 import EventHandler from "app/common/event_handler";
 import FacetOrDialog, {ORDialogInput} from "app/ui/or-dialog/facet_or_dialog";
 import SelectedFacet from "app/ui/facets/selected_facet";
+import {FacetResponse} from "app/common/response/facet_response";
 
 
 function SelectedFacetsView(prop: {
@@ -73,11 +74,11 @@ function SelectedFacetsView(prop: {
             {facets}
         </SimpleTreeView>
 
-        {createPortal(<FacetOrDialog open={openOrDialog.open}
+        {createPortal(<FacetOrDialog open={openOrDialog?.open ?? false}
                        handleClose={handleCloseFacetOrDialog}
-                       facetResponse={openOrDialog.facetResponse}
+                       facetResponse={openOrDialog?.facetResponse ?? new FacetResponse()}
                        baseQuery={prop.searchStateFacet.query}
-                       property={openOrDialog.property}
+                       property={openOrDialog?.property ?? null}
                        eventHandler={prop.eventHandler}
                        client={prop.client}
         />, document.body)}
