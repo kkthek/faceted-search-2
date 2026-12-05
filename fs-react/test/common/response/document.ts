@@ -5,16 +5,25 @@ import {PropertyFacetValues} from 'app/common/response/property_facet_values';
 import {CategoryFacetValue} from 'app/common/response/category_facet_value';
 import {PropertyWithURL} from 'app/common/response/property_with_URL';
 import {Datatype} from "app/common/datatypes";
+import {NamespaceFacetValue} from "app/common/response/namespace_facet_value";
+
+function createNamespaceFacetValue() {
+    return new NamespaceFacetValue(-1, '');
+}
+
+function createEmptyDocument() {
+    return new Document('', [], [], [], createNamespaceFacetValue(), '', '', '', 0, null);
+}
 
 function makePropertyFacetValues(propertyTitle: string, type: Datatype, values: any[]): PropertyFacetValues {
-    const pfv = new PropertyFacetValues();
-    pfv.property = new PropertyWithURL(propertyTitle, type);
+    const pfv = new PropertyFacetValues(new PropertyWithURL(propertyTitle, type, '', ''), []);
+    pfv.property = new PropertyWithURL(propertyTitle, type, '', '');
     pfv.values = values;
     return pfv;
 }
 
 function makeCategoryFacetValue(category: string): CategoryFacetValue {
-    const cfv = new CategoryFacetValue();
+    const cfv = new CategoryFacetValue('','','');
     cfv.category = category;
     cfv.displayTitle = category;
     cfv.url = '/wiki/' + category;
@@ -25,7 +34,7 @@ function makeDocument(
     propertyFacets: PropertyFacetValues[] = [],
     categoryFacets: CategoryFacetValue[] = []
 ): Document {
-    const doc = new Document();
+    const doc = createEmptyDocument();
     doc.id = 'test-doc';
     doc.title = 'Test Document';
     doc.propertyFacets = propertyFacets;

@@ -7,14 +7,22 @@ import {expect} from 'chai';
 const assert = require('assert');
 const util = require('util')
 const log = (obj: unknown) => console.log(util.inspect(obj, {showHidden: false, depth: null, colors: true}));
+
+function createNamespaceFacetValue() {
+    return new NamespaceFacetValue(-1, '');
+}
+
+function createEmptyDocument() {
+    return new Document('', [], [], [], createNamespaceFacetValue(), '', '', '', 0, null);
+}
 describe('replace magic word', function () {
     it('FULLPAGENAME', function () {
 
         const config = new WikiContextAccessor({wgFormattedNamespaces: {0: "Main", 14: "Category", 10: "Template"}}, {},
             "dummy", () => '', {});
-        const d = new Document();
+        const d = createEmptyDocument();
         d.title = 'Test';
-        d.namespaceFacet = new NamespaceFacetValue();
+        d.namespaceFacet = createNamespaceFacetValue();
         d.namespaceFacet.namespace = 14;
 
         let url = ConfigUtils.replaceMagicWords(d, "{{FULLPAGENAME}}", config);
@@ -30,9 +38,9 @@ describe('replace magic word', function () {
 
         const config = new WikiContextAccessor({wgFormattedNamespaces: {0: "Main", 14: "Category", 10: "Template"}}, {},
             "dummy", () => '', {});
-        const d = new Document();
+        const d = createEmptyDocument();
         d.title = 'Test';
-        d.namespaceFacet = new NamespaceFacetValue();
+        d.namespaceFacet = createNamespaceFacetValue();
         d.namespaceFacet.namespace = 0;
 
         let url = ConfigUtils.replaceMagicWords(d, "{{PAGENAME}}", config);
@@ -49,9 +57,9 @@ describe('replace magic word', function () {
 
         const config = new WikiContextAccessor({wgFormattedNamespaces: {0: "Main", 14: "Category", 10: "Template"}}, {},
             "dummy", () => '', {});
-        const d = new Document();
+        const d = createEmptyDocument();
         d.title = 'Test';
-        d.namespaceFacet = new NamespaceFacetValue();
+        d.namespaceFacet = createNamespaceFacetValue();
         d.namespaceFacet.namespace = 0;
 
         let url = ConfigUtils.replaceMagicWords(d, "{{PAGENAME}} - {{PAGENAME}}", config);
