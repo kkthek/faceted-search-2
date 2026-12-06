@@ -1,11 +1,11 @@
-import DocumentQueryBuilder from "../src/common/query_builders/document_query_builder";
-import Client from "../src/common/client";
-import {Datatype} from "../src/common/datatypes";
-import {Property} from "../src/common/property";
-import {MWTitle} from "../src/common/mw_title";
-import {FacetValue} from "../src/common/request/facet_value";
-import {PropertyFacet} from "../src/common/request/property_facet";
-import "../src/util/array_ext";
+import DocumentQueryBuilder from "app/common/query_builders/document_query_builder";
+import Client from "app/common/client";
+import {Datatype} from "app/common/datatypes";
+import {Property} from "app/common/property";
+import {MWTitle} from "app/common/mw_title";
+import {FacetValue} from "app/common/request/facet_value";
+import {PropertyFacet} from "app/common/request/property_facet";
+import "app/util/array_ext";
 
 /**
  * Faceted search 2
@@ -17,14 +17,14 @@ import "../src/util/array_ext";
  */
 const assert = require('assert');
 
-let client;
+let client: Client;
 function initSolr() {
     let proxyUrl = 'http://localhost:9000';
     client = new Client(proxyUrl, true);
 }
 initSolr();
-let globalResult = null;
-let asserts = (assertCallback) => {
+let globalResult: any = null;
+let asserts = (assertCallback: any) => {
     if (!globalResult) {
         setTimeout(asserts.bind(this, assertCallback), 100);
         return;
@@ -32,7 +32,7 @@ let asserts = (assertCallback) => {
     assertCallback(globalResult);
 };
 
-let logErrors = (e) => {
+let logErrors = (e: Error) => {
     if (e.message === 'fetch failed') {
         console.warn("\n\n-------- Is Proxy running?? -------------\n\n");
     }
@@ -51,7 +51,7 @@ describe('document-search', function () {
             logErrors(e);
             globalResult = { error_msg : 'failed', detail: e instanceof Error ? e.message:'unknown' };
         });
-        asserts((response) => {
+        asserts((response: any) => {
             if (response.error_msg != null) {
                 assert.fail(response.detail);
                 return;
@@ -75,7 +75,7 @@ describe('document-search', function () {
             logErrors(e);
             globalResult = { error_msg : 'failed', detail: e instanceof Error ? e.message:'unknown' };
         });
-        asserts((response) => {
+        asserts((response: any) => {
             if (response.error_msg != null) {
                 assert.fail(response.detail);
                 return;

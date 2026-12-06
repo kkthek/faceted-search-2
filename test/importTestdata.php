@@ -64,3 +64,6 @@ $documentUpdater->refreshIndex();
 $documentUpdater->updateDocuments(TestData::generateData(),TestData::generateData2(),TestData::generateData3(),
     TestData::generateData4(),TestData::generateData5(), TestData::generateData6());
 $documentUpdater->refreshIndex();
+
+echo "Test data imported successfully";
+echo PHP_EOL;
