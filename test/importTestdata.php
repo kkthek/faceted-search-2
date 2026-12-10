@@ -63,7 +63,7 @@ if ($documentUpdater->existsIndex()) {
 $documentUpdater->initIndex();
 $documentUpdater->refreshIndex();
 
-require_once 'JsonTestData.php';
+require_once 'JsonTestDataReader.php';
 $documents = [
     TestData::generateData(), TestData::generateData2(), TestData::generateData3(),
     TestData::generateData4(), TestData::generateData5(), TestData::generateData6(),
