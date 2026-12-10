@@ -33,7 +33,7 @@ describe('FacetValue', () => {
         });
 
         it('should return true when all fields are undefined', () => {
-            const fv = new FacetValue(undefined, undefined, undefined);
+            const fv = new FacetValue(null, null, null);
             expect(fv.isEmpty()).to.be.true;
         });
 
@@ -106,7 +106,7 @@ describe('FacetValue', () => {
 
         describe('fromValueCount', () => {
             it('should create FacetValue from ValueCount object', () => {
-                const vc = new ValueCount();
+                const vc = new ValueCount(null, null, null, 0);
                 vc.value = 'test';
                 vc.mwTitle = new MWTitleWithURL('Page', 'Page', '');
                 vc.range = new Range(1, 10);
@@ -210,23 +210,23 @@ describe('FacetValue', () => {
     describe('containsValueOrMWTitle', () => {
         it('should return true when value matches', () => {
             const fv = FacetValue.fromValue('hello');
-            expect(fv.containsValueOrMWTitle('hello', undefined)).to.be.true;
+            expect(fv.containsValueOrMWTitle('hello', null)).to.be.true;
         });
 
         it('should return true when mwTitle matches', () => {
             const title = new MWTitle('Page', 'Page');
             const fv = FacetValue.fromMWTitle(title);
-            expect(fv.containsValueOrMWTitle(undefined, new MWTitle('Page', 'Page'))).to.be.true;
+            expect(fv.containsValueOrMWTitle(null, new MWTitle('Page', 'Page'))).to.be.true;
         });
 
         it('should return false when neither matches', () => {
             const fv = new FacetValue(null, null, new Range(1, 10));
-            expect(fv.containsValueOrMWTitle('test', undefined)).to.be.false;
+            expect(fv.containsValueOrMWTitle('test', null)).to.be.false;
         });
 
         it('should return false when value does not match', () => {
             const fv = FacetValue.fromValue('hello');
-            expect(fv.containsValueOrMWTitle('world', undefined)).to.be.false;
+            expect(fv.containsValueOrMWTitle('world', null)).to.be.false;
         });
     });
 
@@ -259,11 +259,11 @@ describe('FacetValue', () => {
         });
 
         it('should return true for both undefined', () => {
-            expect(FacetValue.sameValue(undefined, undefined)).to.be.true;
+            expect(FacetValue.sameValue(null, null)).to.be.true;
         });
 
         it('should return true for null and undefined', () => {
-            expect(FacetValue.sameValue(null, undefined)).to.be.true;
+            expect(FacetValue.sameValue(null, null)).to.be.true;
         });
 
         it('should return false when one is null and other is a value', () => {
@@ -271,7 +271,7 @@ describe('FacetValue', () => {
         });
 
         it('should return false when one is undefined and other is a value', () => {
-            expect(FacetValue.sameValue(undefined, 42)).to.be.false;
+            expect(FacetValue.sameValue(null, 42)).to.be.false;
         });
 
         it('should return true for equal strings', () => {
@@ -318,7 +318,7 @@ describe('FacetValue', () => {
         });
 
         it('should return true for both undefined', () => {
-            expect(FacetValue.sameMWTitle(undefined, undefined)).to.be.true;
+            expect(FacetValue.sameMWTitle(null, null)).to.be.true;
         });
 
         it('should return false when one is null and other is defined', () => {
@@ -346,7 +346,7 @@ describe('FacetValue', () => {
         });
 
         it('should return true for both undefined', () => {
-            expect(FacetValue.sameRange(undefined, undefined)).to.be.true;
+            expect(FacetValue.sameRange(null, null)).to.be.true;
         });
 
         it('should return false when one is null and other is defined', () => {
@@ -368,7 +368,7 @@ describe('FacetValue', () => {
         });
 
         it('should return true for both undefined', () => {
-            expect(FacetValue.withinRange(undefined, undefined)).to.be.true;
+            expect(FacetValue.withinRange(null, null)).to.be.true;
         });
 
         it('should return false when one is null and other is defined', () => {

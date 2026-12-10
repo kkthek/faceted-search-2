@@ -4,16 +4,16 @@ import {Property} from "app/common/property";
 @jsonObject
 export class PropertyValueQuery {
     @jsonMember(Property)
-    property: Property
+    property: Property;
 
     @jsonMember(Number)
-    valueLimit: number
+    valueLimit: number | null;
     @jsonMember(Number)
-    valueOffset: number
+    valueOffset: number | null;
     @jsonMember(String)
-    valueContains: string
+    valueContains: string | null;
 
-    constructor(property: Property, limit: number = null, offset: number = null, contains: string = null) {
+    constructor(property: Property, limit: number|null = null, offset: number|null = null, contains: string|null = null) {
         this.property = property;
         this.valueLimit = limit;
         this.valueOffset = offset;
@@ -25,11 +25,11 @@ export class PropertyValueQuery {
             && that.valueLimit === this.valueLimit && that.valueOffset === this.valueOffset;
     }
 
-    static forAllValues(property: Property, limit: number = null, offset: number = null) {
+    static forAllValues(property: Property, limit: number|null = null, offset: number|null = null) {
         return new PropertyValueQuery(property, limit, offset, null);
     }
 
-    static forValuesContainingText(property: Property, text: string = null, limit: number = null, offset: number = null) {
+    static forValuesContainingText(property: Property, text: string|null = null, limit: number|null = null, offset: number|null= null) {
         return new PropertyValueQuery(property, limit, offset, text);
     }
 

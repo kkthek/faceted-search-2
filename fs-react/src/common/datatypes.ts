@@ -10,6 +10,9 @@ import {BaseQuery} from "app/common/request/base_query";
 import {FacetResponse} from "app/common/response/facet_response";
 import {FacetsQuery} from "app/common/request/facets_query";
 import {DocumentQuery} from "app/common/request/document_query";
+import DocumentQueryBuilder from "app/common/query_builders/document_query_builder";
+import ConfigUtils from "app/util/config_utils";
+import FacetQueryBuilder from "app/common/query_builders/facet_query_builder";
 
 export interface ElementWithURL {
     getUrl(): string;

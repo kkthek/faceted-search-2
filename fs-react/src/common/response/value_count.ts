@@ -12,13 +12,20 @@ import {Range} from "app/common/range";
 @jsonObject
 export class ValueCount implements Sortable<ValueCount> {
     @jsonMember({deserializer: value => ValueDeserializer.deserializeValue(value)})
-    value: ValueType | void;
+    value: ValueType | null;
     @jsonMember(MWTitleWithURL)
-    mwTitle: MWTitleWithURL | void;
+    mwTitle: MWTitleWithURL | null;
     @jsonMember(Range)
-    range: Range | void;
+    range: Range | null;
     @jsonMember(Number)
     count: number;
+
+    constructor(value: ValueType | null, mwTitle: MWTitleWithURL | null, range: Range | null, count: number) {
+        this.value = value;
+        this.mwTitle = mwTitle;
+        this.range = range;
+        this.count = count;
+    }
 
     compareAlphabetically(that: ValueCount): number {
         if (this.value && that.value) {
@@ -50,7 +57,7 @@ export class ValueCount implements Sortable<ValueCount> {
         } else if (this.value) {
             return this.value.toString();
         }
-        return null;
+        return '';
     }
 
     getDisplayText(context: WikiContextAccessor): string {
@@ -69,7 +76,7 @@ export class ValueCount implements Sortable<ValueCount> {
             const r = v.range as Range;
             return r.displayRange(context);
         } else {
-            return null;
+            return '';
         }
     }
 }

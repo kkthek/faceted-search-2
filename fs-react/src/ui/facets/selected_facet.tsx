@@ -53,7 +53,7 @@ function SelectedFacet(prop: {
 
     };
 
-    let propertyActionIcon = null;
+    let propertyActionIcon;
     if (isRemovable || facetValues.length === 0) {
         propertyActionIcon = DeleteIcon;
     } else if (facetsWithOr) {

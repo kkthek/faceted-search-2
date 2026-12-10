@@ -67,9 +67,12 @@ class TreeCreator {
                 (v) => v.itemId(),
                 groupsCopy[groupId]
             );
+            if (groupItems.length === 0) {
+                continue;
+            }
             groups[groupId] = new Group(groupId);
             groupItems.map((v) => {
-                const value =  v.itemId()
+                const value =  v.itemId();
                 return new GroupItem(value, value, v.count)
             })
             .forEach(item => groups[groupId].addGroupItem(item));

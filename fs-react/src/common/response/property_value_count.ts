@@ -9,7 +9,12 @@ export class PropertyValueCount {
     @jsonMember(PropertyWithURL)
     property: PropertyWithURL;
     @jsonArrayMember(ValueCount)
-    values: ValueCount[]
+    values: ValueCount[];
+
+    constructor(property: PropertyWithURL, values: ValueCount[]) {
+        this.property = property;
+        this.values = values;
+    }
 
     hasNumberOfValues(num: number) {
         return this.values.length === num;

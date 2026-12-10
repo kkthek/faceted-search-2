@@ -41,9 +41,9 @@ Open CMD console and change to folder "fs-react"
 * ``npm start`` (to run the webserver for local development)
 * ``npm run dev-build`` (DEV build)
 * ``npm run build`` (PROD build)
-* ``npm run installjs`` (copies the deployable to the public folder)
-* ``npm test`` (to run all unit tests)
-* ``npm run it-test`` (to run all integration-tests)
+* ``npm run installjs`` (copies the build to the public folder)
+* ``npm test`` (to run all tests)
+* ``npm run import-test-data`` (to import test data for frontend, must be run before running ``npm test``)
 
 # Backend 
 

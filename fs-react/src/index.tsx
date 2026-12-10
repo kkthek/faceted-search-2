@@ -5,7 +5,7 @@
  *
  */
 import React, {createContext, useEffect, useRef, useState} from 'react';
-import ReactDOM from 'react-dom/client';
+import ReactDOM, {Container} from 'react-dom/client';
 import SearchBar from "app/ui/search-bar/search_bar_view";
 import ResultView from "app/ui/search-results/result_view";
 import Client from "app/common/client";
@@ -46,10 +46,10 @@ import ExportSearchAsCsv from "app/ui/search-bar/export_search_as_csv";
 
 const browserWindow = window as any;
 const isInWikiContext = !!browserWindow.mw;
-let wikiContext: WikiContextAccessor = null;
-let client: Client = null;
+let wikiContext: WikiContextAccessor;
+let client: Client;
 
-export const WikiContext = createContext<WikiContextAccessor>(null);
+export const WikiContext = createContext<WikiContextAccessor>(WikiContextAccessor.empty());
 
 const currentDocumentsQueryBuilder = new DocumentQueryBuilder();
 const currentFacetsQueryBuilder = new FacetQueryBuilder();
@@ -63,11 +63,11 @@ export const TYPING_DELAY = 400;
 
 
 function App() {
-    const [searchStateDocument, setSearchStateDocument] = useState((): SearchStateDocument => null);
-    const [searchFacetState, setSearchFacetState] = useState((): SearchStateFacet => null);
+    const [searchStateDocument, setSearchStateDocument] = useState<SearchStateDocument>(ConfigUtils.emptySearchStateDocument());
+    const [searchFacetState, setSearchFacetState] = useState<SearchStateFacet>(ConfigUtils.emptySearchStateFacet());
     const [expandedFacets, setExpandedFacets] = useState<string[]>([]);
     const [error, setError] = useState('');
-    const [loadPromise, setLoadPromise] = useState<Promise<any>>(null);
+    const [loadPromise, setLoadPromise] = useState<Promise<any>>(Promise.resolve());
     const restoreFromQuery = useRef(storedQuery !== null);
 
     const eventHandler = new EventHandler(
@@ -104,7 +104,7 @@ function App() {
         const documentQuery = currentDocumentsQueryBuilder.build();
         eventHandler.onReplaceValues(documentQuery.propertyFacets);
         restoreFromQuery.current = false;
-    }
+    };
 
     return <WikiContext.Provider value={wikiContext}>
         <ThemeProvider theme={DEFAULT_THEME}>
@@ -218,7 +218,7 @@ function App() {
                 <Box id={'fs-results'}>
                     <ResultView results={searchStateDocument?.documentResponse.docs ?? []}
                                 numResults={searchStateDocument?.documentResponse.numResults ?? 0}
-                                pageOffset={currentDocumentQuery.offset}
+                                pageOffset={currentDocumentQuery.offset ?? 0}
                                 eventHandler={eventHandler}
                                 client={client}/>
                 </Box>
@@ -235,7 +235,7 @@ function applyQueryConstraints() {
         currentFacetsQueryBuilder.updateBaseQuery(currentDocumentsQueryBuilder.build());
     } else {
         const defaultSortKey = wikiContext.config['fs2gDefaultSortOrder'];
-        const defaultSort = ConfigUtils.getSortByKeyOrDefault(defaultSortKey)
+        const defaultSort = ConfigUtils.getSortByKeyOrDefault(defaultSortKey);
         currentDocumentsQueryBuilder.clearSorts().withSort(defaultSort);
 
         if (wikiContext.isObjectConfigured('fs2gCategoryFilter')) {
@@ -250,12 +250,12 @@ function applyQueryConstraints() {
 
     // facet values for tag cloud need to be restored always, even if the query comes from URL-param,
     // because the facet query is not stored and needs to be rebuilt from the document query
-    currentFacetsQueryBuilder.withPropertyValueQuery(QueryUtils.prepareTagCloudValueQuery(wikiContext));
+    QueryUtils.addTagCloudValueQueryIfNecessary(wikiContext, currentFacetsQueryBuilder);
 
 }
 
 function render(children: React.ReactNode) {
-    const container = document.getElementById('root');
+    const container = document.getElementById('root') as Container;
     const root = ReactDOM.createRoot(container);
     root.render(children);
 }

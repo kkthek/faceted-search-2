@@ -16,11 +16,11 @@ function FacetOrDialogContent(prop: {
     selectedValues: FacetValue[],
     property: Property,
     onChange: (e: SyntheticEvent, checked: boolean, v: ValueCount) => void,
-    onBulkChange: (e: SyntheticEvent, v: ValueCount[]) => void,
+    onBulkChange: (e: SyntheticEvent | null, v: ValueCount[]) => void,
     filterText: string
 }) {
     const wikiContext = useContext(WikiContext);
-    let valueCounts = prop.facetResponse?.getPropertyValueCount(prop.property).values;
+    let valueCounts = prop.facetResponse?.getPropertyValueCount(prop.property)?.values ?? [];
     let filterTextsLowercase = prop.filterText.toLowerCase().split(/\s+/);
 
     valueCounts = valueCounts.filter((v) => {

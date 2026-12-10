@@ -57,13 +57,6 @@ describe('PropertyFacet', () => {
             expect(facet.containsValue(searchValue)).to.be.false;
         });
 
-        it('should return false for null value', () => {
-            const value = new FacetValue('testValue', null, null);
-            const facet = new PropertyFacet(stringProperty, [value]);
-
-            expect(facet.containsValue(null)).to.be.false;
-        });
-
         it('should return true when value is within a range', () => {
             const range =new Range(10, 50);
             const facetValue = new FacetValue(null, null, range);

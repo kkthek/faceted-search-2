@@ -21,7 +21,7 @@ class FacetQueryBuilder {
 
     withQueryFromJson(json: string) {
         const deserializer = new TypedJSON(FacetsQuery);
-        this.query = deserializer.parse(json);
+        this.query = deserializer.parse(json) as FacetsQuery;
         return this;
     }
 

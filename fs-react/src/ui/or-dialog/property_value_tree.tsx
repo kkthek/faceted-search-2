@@ -14,7 +14,7 @@ function PropertyValueTree(prop: {
     property: Property,
     selectedItemIds: string[],
     valueCounts: ValueCount[],
-    onBulkChange: (e: SyntheticEvent, v: ValueCount[]) => void
+    onBulkChange: (e: SyntheticEvent | null, v: ValueCount[]) => void
 }) {
     const wikiContext = useContext(WikiContext);
 
@@ -22,28 +22,34 @@ function PropertyValueTree(prop: {
     const groupConfigurationBySeparator = wikiContext.config.fs2gPropertyGroupingBySeparator[prop.property.title];
     const groupConfigurationByUrl = wikiContext.config.fs2gPropertyGroupingByUrl[prop.property.title];
 
-    let groups: Groups;
+    let groups: Groups|null = null;
     if (groupConfigurationBySeparator) {
         groups = TreeCreator.createGroupItemsBySeparator(prop.valueCounts, groupConfigurationBySeparator, wikiContext);
     } else if (groupConfiguration) {
         groups = TreeCreator.createGroupItemsBySpecifiedValues(prop.valueCounts, groupConfiguration);
     }
-    const [content, setContent] = useState<Groups>(groups);
+
+    const [jsonResponse, setJsonResponse] = useState<any>(false);
+    const [content, setContent] = useState<Groups|null>(groups);
     const [selectedItems, setSelectedItems] = useState<string[]>(prop.selectedItemIds.map(i => encodeURIComponent(i)));
 
     useEffect(() => {
         if (!groupConfigurationByUrl) {
             return;
         }
+        if (jsonResponse) {
+            const groups = TreeCreator.createGroupItemsBySpecifiedValues(prop.valueCounts, jsonResponse);
+            setContent(groups);
+            return;
+        }
         const path = groupConfigurationByUrl.trim();
         prop.client.postCustomEndpointJson(wikiContext.globals.mwRestUrl + path).then((jsonObject) => {
-            const groups = TreeCreator.createGroupItemsBySpecifiedValues(prop.valueCounts, jsonObject);
-            setContent(groups);
+            setJsonResponse(jsonObject);
         });
 
-    }, [prop.valueCounts]);
+    }, [prop.valueCounts, jsonResponse]);
 
-    function onSelectedItemsChange(event: React.SyntheticEvent, itemIds: string[]) {
+    function onSelectedItemsChange(event: React.SyntheticEvent | null, itemIds: string[]) {
         itemIds = itemIds.map(i => decodeURIComponent(i));
 
         const selectedValueCounts = prop.valueCounts.filter(v => {
@@ -61,7 +67,7 @@ function PropertyValueTree(prop: {
                            selectedItems={selectedItems}
                            selectionPropagation={{descendants: true, parents: true}}
                            onSelectedItemsChange={onSelectedItemsChange}
-    >{createItemsFromGroups(content)}
+    >{createItemsFromGroups(content ?? {})}
     </SimpleTreeView>
 }
 

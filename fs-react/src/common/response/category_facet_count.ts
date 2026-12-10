@@ -11,6 +11,13 @@ export class CategoryFacetCount implements Sortable<CategoryFacetCount> {
     @jsonMember(Number)
     count: number;
 
+
+    constructor(category: string, displayTitle: string, count: number) {
+        this.category = category;
+        this.displayTitle = displayTitle;
+        this.count = count;
+    }
+
     compareAlphabetically(that: CategoryFacetCount): number {
         return this.category.toLowerCase().localeCompare(that.category.toLowerCase());
     }

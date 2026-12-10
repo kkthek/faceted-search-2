@@ -25,7 +25,7 @@ function SliderItem(prop: {
     const max = last?.range ? last.range.to as number : undefined;
 
     useEffect(() => {
-        setRange(new Range(min, max));
+        setRange(new Range(min ?? 0, max ?? 0));
     }, [min, max]);
 
     const onOK = () => {

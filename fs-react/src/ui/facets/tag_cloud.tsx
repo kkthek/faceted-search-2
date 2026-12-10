@@ -25,7 +25,7 @@ function TagCloudFacet(prop: {
 
     const tags = tagPropertyValues.values.map((v) => (
         {
-            value: v.value ? v.value.toString() : null,
+            value: v.value ? v.value.toString() : '',
             count: v.count,
             props: {value: v}
         }

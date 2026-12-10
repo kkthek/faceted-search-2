@@ -28,13 +28,14 @@ class QueryUtils {
 
     }
 
-    static prepareTagCloudValueQuery(wikiContext: WikiContextAccessor): PropertyValueQuery {
+    static addTagCloudValueQueryIfNecessary(wikiContext: WikiContextAccessor, facetQueryBuilder: FacetQueryBuilder): void {
         const tagCloudProperty = wikiContext.config.fs2gTagCloudProperty;
         const facetValueLimit = wikiContext.config.fs2gFacetValueLimit;
         if (tagCloudProperty === false || tagCloudProperty === '') {
             return;
         }
-        return PropertyValueQuery.forAllValues(new Property(tagCloudProperty, Datatype.string), facetValueLimit);
+        const valueQuery = PropertyValueQuery.forAllValues(new Property(tagCloudProperty, Datatype.string), facetValueLimit);
+        facetQueryBuilder.withPropertyValueQuery(valueQuery);
     }
 }
 

@@ -8,14 +8,14 @@ import {ValueCount} from "app/common/response/value_count";
 @jsonObject
 export class FacetValue {
     @jsonMember({deserializer: value => ValueDeserializer.deserializeValue(value)})
-    value: ValueType | void;
+    value: ValueType | null;
     @jsonMember(MWTitle)
-    mwTitle: MWTitle | void;
+    mwTitle: MWTitle | null;
     @jsonMember(Range)
-    range: Range | void
+    range: Range | null;
 
 
-    constructor(value: ValueType | void, mwTitle: MWTitle | void, range: Range | void) {
+    constructor(value: ValueType | null, mwTitle: MWTitle | null, range: Range | null) {
         this.value = value;
         this.mwTitle = mwTitle;
         this.range = range;
@@ -56,10 +56,10 @@ export class FacetValue {
         return FacetValue.withinRange(this.range, value.range);
     }
 
-    containsValueOrMWTitle(value: ValueType | void, mwTitle: MWTitle | void): boolean {
+    containsValueOrMWTitle(value: ValueType | null, mwTitle: MWTitle | null): boolean {
 
         return (!this.isNullish(this.value) && FacetValue.sameValue(this.value, value))
-            || (!this.isNullish(this.mwTitle) && this.mwTitle && FacetValue.sameMWTitle(this.mwTitle, mwTitle));
+            || (!this.isNullish(this.mwTitle) && this.mwTitle != null && FacetValue.sameMWTitle(this.mwTitle, mwTitle));
 
     }
 
@@ -72,13 +72,13 @@ export class FacetValue {
         return this.mwTitle ? this.mwTitle.title : FacetValue.valueToString(this.value);
     }
 
-    private static valueToString(value: ValueType | void): string {
+    private static valueToString(value: ValueType | null): string {
         if (value === null || value === undefined) return "";
         if (value instanceof Date) return (value as Date).toISOString();
         return (value as ValueType).toString();
     }
 
-    static sameValue(a: ValueType | void, b: ValueType | void) {
+    static sameValue(a: ValueType | null, b: ValueType | null): boolean {
         const aNullish = a === null || a === undefined;
         const bNullish = b === null || b === undefined;
 
@@ -93,7 +93,7 @@ export class FacetValue {
                 && (a as Date).toUTCString() === (b as Date).toUTCString());
     }
 
-    static sameMWTitle(a: MWTitle | void, b: MWTitle | void) {
+    static sameMWTitle(a: MWTitle | null, b: MWTitle | null): boolean {
         const aNullish = a === null || a === undefined;
         const bNullish = b === null || b === undefined;
 
@@ -103,7 +103,7 @@ export class FacetValue {
         return (a as MWTitle).equals(b);
     }
 
-    static sameRange(a: Range | void, b: Range | void) {
+    static sameRange(a: Range | null, b: Range | null) {
         const aNullish = a === null || a === undefined;
         const bNullish = b === null || b === undefined;
 
@@ -113,7 +113,7 @@ export class FacetValue {
         return (a as Range).equals(b as Range);
     }
 
-    static withinRange(a: Range | void, b: Range | void) {
+    static withinRange(a: Range | null, b: Range | null) {
         const aNullish = a === null || a === undefined;
         const bNullish = b === null || b === undefined;
 

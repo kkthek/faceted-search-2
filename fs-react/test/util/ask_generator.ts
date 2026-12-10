@@ -32,7 +32,7 @@ function buildQuery(overrides: Partial<DocumentQuery> = {}): DocumentQuery {
  * by ask_generator.ts.
  */
 function buildWikiContext(namespaceMap: {[id: number]: string} = {},
-                          fs2SMWLanguage: {[k: string]: string} = null): WikiContextAccessor {
+                          fs2SMWLanguage: {[k: string]: string} = {}): WikiContextAccessor {
     const config: any = {};
     if (fs2SMWLanguage !== null) {
         config['fs2gSMWLanguage'] = fs2SMWLanguage;

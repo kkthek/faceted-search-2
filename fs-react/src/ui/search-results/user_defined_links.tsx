@@ -6,6 +6,7 @@ import Client from "app/common/client";
 import ConfigUtils from "app/util/config_utils";
 import RequestLoader from "app/ui/search-results/request_loader";
 import ValueSerializer from "app/util/value_serializer";
+import * as url from "node:url";
 
 interface LinkConfig {
     [key: string]: string | ActionLink;
@@ -15,6 +16,12 @@ class ActionLink {
     url: string;
     confirm: boolean;
     openNewTab: boolean;
+
+    constructor(url: string, confirm: boolean, openNewTab: boolean) {
+        this.url = url;
+        this.confirm = confirm;
+        this.openNewTab = openNewTab;
+    }
 }
 
 class LinkConfigAccessor {

@@ -18,7 +18,16 @@ export class DocumentsResponse {
     @jsonArrayMember(NamespaceFacetCount)
     namespaceFacetCounts: NamespaceFacetCount[];
     @jsonMember(Boolean)
-    titleExists: boolean
+    titleExists: boolean;
+
+    constructor() {
+        this.numResults = 0;
+        this.docs = [];
+        this.namespaceFacetCounts = [];
+        this.categoryFacetCounts = [];
+        this.propertyFacetCounts = [];
+        this.titleExists = false;
+    }
 
     containsNamespace(ns: number): boolean {
         return this.namespaceFacetCounts.findFirst((e: NamespaceFacetCount) => e.namespace.toString() === ns.toString(),) != null;

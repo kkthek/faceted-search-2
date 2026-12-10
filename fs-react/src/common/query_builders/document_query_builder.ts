@@ -32,7 +32,7 @@ class DocumentQueryBuilder {
 
     withQueryFromJson(json: string) {
         const deserializer = new TypedJSON(DocumentQuery);
-        this.query = deserializer.parse(json);
+        this.query = deserializer.parse(json) as DocumentQuery;
         return this;
     }
 
@@ -56,7 +56,7 @@ class DocumentQueryBuilder {
         return this;
     }
 
-    withoutPropertyFacet(pf: PropertyFacet, facetValue: FacetValue = null) {
+    withoutPropertyFacet(pf: PropertyFacet, facetValue: FacetValue|null = null) {
         if (facetValue === null) {
             this.query.removePropertyFacet(pf.property);
         } else {

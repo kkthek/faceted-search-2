@@ -1,0 +1,167 @@
+
+{
+  "documents": [
+    {
+      "id": "100001",
+      "title": "Allrounder, Anna",
+      "displayTitle": "Anna Allrounder",
+      "namespace": 0,
+      "fulltext": "Anna Allrounder is a test person with one property of every datatype.",
+      "categories": ["Employee", "Person"],
+      "directCategories": ["Employee"],
+      "templates": ["Person template"],
+      "boost": 1.5,
+      "properties": [
+        { "name": "Has name", "type": "string", "values": ["Anna"] },
+        { "name": "Has age", "type": "number", "values": [41] },
+        { "name": "Was born at", "type": "datetime", "values": ["1984-09-23T00:00:00Z"] },
+        { "name": "Is on pension", "type": "boolean", "values": ["false"] },
+        { "name": "Works at", "type": "wikipage", "values": [{ "title": "DIQA-GmbH", "displayTitle": "DIQA" }] },
+        { "name": "_MDAT", "type": "datetime", "values": ["2026-03-01T08:15:00Z"] }
+      ]
+    },
+    {
+      "id": "100002",
+      "title": "Multi, Value",
+      "displayTitle": "",
+      "namespace": 0,
+      "fulltext": "Document with multiple values for every property type.",
+      "categories": ["Employee"],
+      "directCategories": ["Employee"],
+      "properties": [
+        { "name": "Has nickname", "type": "string", "values": ["Val", "Multi", "Mr. Value"] },
+        { "name": "Has lucky number", "type": "number", "values": [3, 7, 13, 42] },
+        { "name": "Has appointment", "type": "datetime", "values": ["2026-01-10T09:00:00Z", "2026-06-15T14:30:00Z", "2027-01-01T00:00:00Z"] },
+        { "name": "Has certificate", "type": "boolean", "values": ["true", "false"] },
+        {
+          "name": "Works at",
+          "type": "wikipage",
+          "values": [
+            { "title": "DIQA-GmbH", "displayTitle": "DIQA" },
+            { "title": "VW", "displayTitle": "Volkswagen" },
+            { "title": "VW / Audi", "displayTitle": "Audi AG" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "100003",
+      "title": "Numbers, Edge",
+      "displayTitle": "Edge Numbers",
+      "namespace": 0,
+      "fulltext": "Edge cases for numeric facets and sliders.",
+      "categories": ["Statistics"],
+      "directCategories": ["Statistics"],
+      "properties": [
+        { "name": "Has age", "type": "number", "values": [0] },
+        { "name": "Has temperature", "type": "number", "values": [-273.15, -40, 0, 36.6, 1000.5] },
+        { "name": "Has population", "type": "number", "values": [8000000000] },
+        { "name": "Has ratio", "type": "number", "values": [0.0001] }
+      ]
+    },
+    {
+      "id": "100004",
+      "title": "Dates, Edge",
+      "displayTitle": "Edge Dates",
+      "namespace": 0,
+      "fulltext": "Edge cases for date facets and date range dialogs.",
+      "categories": ["Statistics"],
+      "directCategories": ["Statistics"],
+      "properties": [
+        { "name": "Was born at", "type": "datetime", "values": ["1900-01-01T00:00:00Z"] },
+        { "name": "Has deadline", "type": "datetime", "values": ["2099-12-31T23:59:59Z"] },
+        { "name": "Has epoch", "type": "datetime", "values": ["1970-01-01T00:00:00Z"] },
+        { "name": "Has leap day", "type": "datetime", "values": ["2024-02-29T12:00:00Z"] },
+        { "name": "_MDAT", "type": "datetime", "values": ["2020-12-31T23:59:59Z"] }
+      ]
+    },
+    {
+      "id": "100005",
+      "title": "Strings, Special",
+      "displayTitle": "Special Strings",
+      "namespace": 0,
+      "fulltext": "Unicode: äöüß ÄÖÜ é ñ 日本語 😀. Special chars: <>&\"' % _ * ? : / \\",
+      "categories": ["Employee"],
+      "directCategories": ["Employee"],
+      "properties": [
+        { "name": "Description", "type": "string", "values": [
+          "Umlauts: Ärger, Öl, Übung, Straße",
+          "Accents: café, señor, naïve",
+          "CJK and emoji: 日本語 😀",
+          "HTML: <script>alert('x')</script> & <b>bold</b>",
+          "Quotes: \"double\" and 'single'",
+          "Multi\nline\nvalue",
+          "  leading and trailing whitespace  ",
+          "superlong_string_which_is_so_long_that_it_needs_to_be_shortened_by_the_browser_to_a_visually_suitable_length_and_even_longer_than_that_to_be_sure"
+        ] },
+        { "name": "Has url", "type": "string", "values": ["https://example.com/path?query=1&other=2#anchor"] },
+        { "name": "Has numeric string", "type": "string", "values": ["007", "1e10", "12,5"] }
+      ]
+    },
+    {
+      "id": "100006",
+      "title": "Pages, Linked",
+      "displayTitle": "Linked Pages",
+      "namespace": 0,
+      "fulltext": "Wikipage values with special characters and empty display titles.",
+      "categories": ["Employee"],
+      "directCategories": ["Employee"],
+      "properties": [
+        { "name": "Knows", "type": "wikipage", "values": [
+          { "title": "Markus, Schumacher.", "displayTitle": "" },
+          { "title": "Firma XY\n123", "displayTitle": "Firma XY\n123" },
+          { "title": "Ünïcödé Page", "displayTitle": "Ünïcödé" },
+          { "title": "Page with <b>HTML</b>", "displayTitle": "Page with <b>HTML</b>" },
+          { "title": "Folder/Sub page", "displayTitle": "Sub page" }
+        ] },
+        { "name": "Has spouse", "type": "wikipage", "values": [{ "title": "Allrounder, Anna", "displayTitle": "Anna" }] }
+      ]
+    },
+    {
+      "id": "100007",
+      "title": "Sparse, Document",
+      "displayTitle": "",
+      "namespace": 0,
+      "fulltext": "",
+      "categories": [],
+      "directCategories": [],
+      "properties": []
+    },
+    {
+      "id": "100008",
+      "title": "Booleans, All",
+      "displayTitle": "All Booleans",
+      "namespace": 0,
+      "fulltext": "Boolean facets with both true and false values.",
+      "categories": ["Pensionist"],
+      "directCategories": ["Pensionist"],
+      "properties": [
+        { "name": "Is on pension", "type": "boolean", "values": ["true"] },
+        { "name": "Is active", "type": "boolean", "values": ["false"] },
+        { "name": "Has name", "type": "string", "values": ["Boolean"] }
+      ]
+    },
+    {
+      "id": "100009",
+      "title": "Template:Person",
+      "displayTitle": "",
+      "namespace": 10,
+      "fulltext": "A document in the Template namespace.",
+      "categories": [],
+      "directCategories": [],
+      "properties": [
+        { "name": "Has name", "type": "string", "values": ["Template person"] }
+      ]
+    },
+    {
+      "id": "100010",
+      "title": "Category:Statistics",
+      "displayTitle": "Statistics",
+      "namespace": 14,
+      "fulltext": "",
+      "categories": [],
+      "directCategories": [],
+      "properties": []
+    }
+  ]
+}

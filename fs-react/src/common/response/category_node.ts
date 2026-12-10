@@ -13,10 +13,11 @@ export class CategoryNode {
 
     parent: CategoryNode | null;
 
-    constructor(category: string, children: CategoryNode[], displayTitle: string = null) {
+    constructor(category: string, children: CategoryNode[], displayTitle: string|null = null) {
         this.category = category;
         this.children = children;
         this.displayTitle = displayTitle;
+        this.parent = null;
         this.setParent();
     }
 
@@ -34,7 +35,7 @@ export class CategoryNode {
         if (allMatchingNodes.length === 0) return this.createRootNode();
         const allCategoriesOnPath = this.getCategoriesOnPathToRoot(allMatchingNodes);
         return this.copyTree_((c) => allCategoriesOnPath.includes(c.category), this)
-            .setParentsRecursively_();
+            ?.setParentsRecursively_() ?? this.createRootNode();
     }
 
     filterForCategories(categories: string[]): CategoryNode {
@@ -43,7 +44,7 @@ export class CategoryNode {
         if (allMatchingNodes.length === 0) return this.createRootNode();
         const allCategoriesOnPath = this.getCategoriesOnPathToRoot(allMatchingNodes);
         return this.copyTree_((c) => allCategoriesOnPath.includes(c.category), this)
-            .setParentsRecursively_();
+            ?.setParentsRecursively_() ?? this.createRootNode();
     }
 
     getNodeItemIds(node: CategoryNode = this): string[] {
@@ -75,15 +76,16 @@ export class CategoryNode {
     private getCategoriesOnPathToRoot(allMatchingNodes: CategoryNode[]) {
         const allCategoriesOnPath: any = {};
         allMatchingNodes.forEach(node => {
+            let n : CategoryNode|null = node;
             do {
-                allCategoriesOnPath[node.category] = true;
-                node = node.parent;
-            } while (node !== undefined)
+                allCategoriesOnPath[n.category] = true;
+                n = n?.parent ?? null;
+            } while (n !== null)
         });
         return Object.keys(allCategoriesOnPath);
     }
 
-    private copyTree_(predicate: (node: CategoryNode) => boolean, node: CategoryNode): CategoryNode {
+    private copyTree_(predicate: (node: CategoryNode) => boolean, node: CategoryNode): CategoryNode|null {
         if (!predicate(node)) return null;
         const newNode = new CategoryNode(node.category, [], node.displayTitle);
         node.children

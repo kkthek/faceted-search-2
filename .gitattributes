@@ -9,6 +9,7 @@ fs-react/public/index.html export-ignore
 fs-react/.gitignore export-ignore
 dev export-ignore
 runTests.sh export-ignore
+importTestdata.sh export-ignore
 composer.lock export-ignore
 README.md export-ignore
 .gitignore export-ignore

@@ -10,7 +10,7 @@
 
 
 You can set up your own Solr server. Please use the SOLR-schema given in:
-`solr-8-config.zip` (tested with Solr 8.30). For ElasticSearch the schema is created automatically.
+`solr-9-config.zip` (tested with Solr 9.10.0). For ElasticSearch the schema is created automatically.
 		
 ## Installation Instructions 
 

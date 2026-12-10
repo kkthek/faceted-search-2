@@ -50,6 +50,7 @@ unset($options);
 require COMPOSER_INSTALL;
 
 use DIQA\FacetedSearch2\ConfigTools;
+use DIQA\FacetedSearch2\Solr\JsonTestDataReader;
 use DIQA\FacetedSearch2\Solr\TestData;
 
 require_once '../dev/dev-config.php';
@@ -61,6 +62,21 @@ if ($documentUpdater->existsIndex()) {
 }
 $documentUpdater->initIndex();
 $documentUpdater->refreshIndex();
-$documentUpdater->updateDocuments(TestData::generateData(),TestData::generateData2(),TestData::generateData3(),
-    TestData::generateData4(),TestData::generateData5(), TestData::generateData6());
+
+require_once 'JsonTestDataReader.php';
+$documents = [
+    TestData::generateData(), TestData::generateData2(), TestData::generateData3(),
+    TestData::generateData4(), TestData::generateData5(), TestData::generateData6(),
+];
+
+// additional test data from JSON (skip with: php importTestdata.php --skip-json)
+if (!in_array('--skip-json', $argv ?? [], true)) {
+    $jsonDocuments = JsonTestDataReader::load(__DIR__ . '/resources/test-data/documents.json');
+    $documents = array_merge($documents, $jsonDocuments);
+    echo count($jsonDocuments) . " documents loaded from JSON" . PHP_EOL;
+}
+
+$documentUpdater->updateDocuments(...$documents);
 $documentUpdater->refreshIndex();
+echo "Test data imported successfully";
+echo PHP_EOL;

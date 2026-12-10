@@ -33,7 +33,7 @@ function SelectedFacetValues(prop: {
 
     return <CustomTreeItem key={property.title + displayValue + prop.propertyValueCount.count}
         itemId={"selected-"+IdTools.createItemIdForFacet(property, facetValue)}
-        actionIcon={removable ? DeleteIcon : null}
+        actionIcon={removable ? DeleteIcon : undefined}
         action={onRemovePropertyFacet}
         label={<FacetWithCount
             displayTitle={displayValue}

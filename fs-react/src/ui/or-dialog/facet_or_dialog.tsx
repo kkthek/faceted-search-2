@@ -26,12 +26,12 @@ function FacetOrDialog(prop: {
         handleClose: () => void,
         facetResponse: FacetResponse,
         baseQuery: BaseQuery,
-        property: Property,
+        property: Property|null,
         eventHandler: EventHandler
 
 }) {
     const wikiContext = useContext(WikiContext);
-    const [searchText, setSearchText] = useState((): string => '');
+    const [searchText, setSearchText] = useState('');
     const debouncedSearchText = useDebounce(searchText, TYPING_DELAY);
 
     if (!prop.property) return;
@@ -48,17 +48,17 @@ function FacetOrDialog(prop: {
             selectedValues.removeFirst((f: FacetValue) => f.equals(facetValue))
         }
 
-    }
+    };
 
-    const onDialogContentBulkChange = function(e: SyntheticEvent, values: ValueCount[]) {
+    const onDialogContentBulkChange = function(e: SyntheticEvent | null, values: ValueCount[]) {
         selectedValues = values.map((v) => FacetValue.fromValueCount(v));
-    }
+    };
 
     const onOK = function() {
         if (selectedValues.length === 0) {
-            prop.eventHandler.onRemoveAllFacetsForProperty(prop.property);
+            prop.eventHandler.onRemoveAllFacetsForProperty(prop.property as Property);
         } else {
-            prop.eventHandler.onReplaceValues([new PropertyFacet(prop.property, selectedValues)]);
+            prop.eventHandler.onReplaceValues([new PropertyFacet(prop.property as Property, selectedValues)]);
         }
         prop.handleClose();
     }
@@ -125,18 +125,18 @@ export class ORDialogInput {
     property: Property;
     facetResponse: FacetResponse;
 
-    constructor(open: boolean = false, property: Property = null, facetResponse: FacetResponse = null) {
+    constructor(open: boolean = false, property: Property, facetResponse: FacetResponse) {
         this.open = open;
         this.property = property;
         this.facetResponse = facetResponse;
     }
 
     static createORDialogState(baseQuery: BaseQuery, client: Client,
-                               setLoadPromise: Dispatch<SetStateAction<Promise<any>>>): [ORDialogInput, ()=>void, (p: Property)=>void] {
-        const [openOrDialog, setOpenOrDialog] = useState<ORDialogInput>(new ORDialogInput());
+                               setLoadPromise: Dispatch<SetStateAction<Promise<any>>>): [ORDialogInput|null, ()=>void, (p: Property)=>void] {
+        const [openOrDialog, setOpenOrDialog] = useState<ORDialogInput|null>(null);
 
         const handleCloseFacetOrDialog = function() {
-            setOpenOrDialog(new ORDialogInput());
+            setOpenOrDialog(null);
         };
 
 
