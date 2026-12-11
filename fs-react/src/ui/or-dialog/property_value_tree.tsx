@@ -50,11 +50,11 @@ function PropertyValueTree(prop: {
     }, [prop.valueCounts, jsonResponse]);
 
     function onSelectedItemsChange(event: React.SyntheticEvent | null, itemIds: string[]) {
-        itemIds = itemIds.map(i => decodeURIComponent(i));
+        const decodedItemIds = itemIds.map(i => decodeURIComponent(i));
 
         const selectedValueCounts = prop.valueCounts.filter(v => {
             let id = v.itemId();
-            return itemIds.includes(id);
+            return decodedItemIds.includes(id);
         });
         setSelectedItems(itemIds);
         prop.onBulkChange(event, selectedValueCounts);
