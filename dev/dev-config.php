@@ -165,6 +165,9 @@ function setConfigForDevContext(): void
         'Employee' => ['Has age'],
         'Pensionist' => [ 'Was born', 'Has name']
     ];
+
+    global $fs2gODBGISCategories;
+    $fs2gODBGISCategories = ['Employee'];
 // -------------------------------------------------------
 
     if (file_exists(__DIR__ . '/env.php')) {

@@ -277,6 +277,10 @@
 		"ExportConfiguration": {
 			"value": [],
 			"description": "Maps category names to a set of properties which should be exported. The empty category name is used if no category is selected."
+		},
+		"ODBGISCategories": {
+			"value": [],
+			"description": "Contains categories for which the GIS-Browser facet appears."
 		}
 	},
 	"manifest_version": 2

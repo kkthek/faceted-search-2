@@ -15,6 +15,14 @@ function GisFacet(prop: {
     const wikiContext = useContext(WikiContext);
     const [openDialog, setOpenDialog] = useState<boolean>(false);
 
+    const odbGISCategories = wikiContext.config['fs2gODBGISCategories'] ?? [];
+    const query = prop.searchStateDocument.query;
+    const showAlwaysGIS = odbGISCategories.length === 0;
+    const queryContainsODBCategory = query.categoryFacets.some((category) => odbGISCategories.includes(category));
+    if (!(showAlwaysGIS || queryContainsODBCategory)) {
+        return;
+    }
+
     return <>
         <CustomTreeItem itemId={'fs-gis-button'}
                         label={wikiContext.msg('fs-open-gis-browser')}

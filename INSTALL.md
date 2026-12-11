@@ -491,3 +491,13 @@ The endpoint must return a JSON object with the following structure:
   "group name 3": ["value 5", "value 6"]
 }
 ```
+
+## ODB specific configuration
+
+### `ODBGISCategories`
+- **Default:** `[]`
+- Contains categories for which the GIS-Browser facet appears
+- **Example:**
+```php
+$fs2gODBGISCategories = ['Bau', 'Ensemble'];
+```
