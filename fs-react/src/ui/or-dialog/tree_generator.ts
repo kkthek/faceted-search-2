@@ -57,7 +57,7 @@ class TreeCreator {
         return groups;
     }
 
-    static createGroupItemsBySpecifiedValues(valueCounts: ValueCount[], specifiedValues: any): Groups {
+    static createGroupItemsBySpecifiedValues(valueCounts: ValueCount[], specifiedValues: any, wikiContext: WikiContextAccessor): Groups {
 
         const groups: Groups = {};
         const groupsCopy = ObjectTools.deepClone(specifiedValues);
@@ -73,7 +73,8 @@ class TreeCreator {
             groups[groupId] = new Group(groupId);
             groupItems.map((v) => {
                 const value =  v.itemId();
-                return new GroupItem(value, value, v.count)
+                const displayText = v.getDisplayText(wikiContext);
+                return new GroupItem(value, displayText, v.count)
             })
             .forEach(item => groups[groupId].addGroupItem(item));
         }

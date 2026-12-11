@@ -26,7 +26,7 @@ function PropertyValueTree(prop: {
     if (groupConfigurationBySeparator) {
         groups = TreeCreator.createGroupItemsBySeparator(prop.valueCounts, groupConfigurationBySeparator, wikiContext);
     } else if (groupConfiguration) {
-        groups = TreeCreator.createGroupItemsBySpecifiedValues(prop.valueCounts, groupConfiguration);
+        groups = TreeCreator.createGroupItemsBySpecifiedValues(prop.valueCounts, groupConfiguration, wikiContext);
     }
 
     const [jsonResponse, setJsonResponse] = useState<any>(false);
@@ -38,7 +38,7 @@ function PropertyValueTree(prop: {
             return;
         }
         if (jsonResponse) {
-            const groups = TreeCreator.createGroupItemsBySpecifiedValues(prop.valueCounts, jsonResponse);
+            const groups = TreeCreator.createGroupItemsBySpecifiedValues(prop.valueCounts, jsonResponse, wikiContext);
             setContent(groups);
             return;
         }
