@@ -118,6 +118,7 @@ div.fs-export-link-box {
     display: flex;
     justify-content: center;
     flex-direction: column;
+    cursor: pointer;
 }
 
 a.fs-export-link {
