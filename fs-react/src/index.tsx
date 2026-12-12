@@ -250,7 +250,7 @@ function applyQueryConstraints() {
 
     // facet values for tag cloud need to be restored always, even if the query comes from URL-param,
     // because the facet query is not stored and needs to be rebuilt from the document query
-    QueryUtils.addTagCloudValueQueryIfNecessary(wikiContext, currentFacetsQueryBuilder);
+    currentFacetsQueryBuilder.withTagCloudQuery(wikiContext);
 
 }
 

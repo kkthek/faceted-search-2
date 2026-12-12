@@ -3,6 +3,8 @@ import {Property} from "../property";
 import {PropertyValueQuery} from "../request/property_value_query";
 import {BaseQuery} from "../request/base_query";
 import {FacetsQuery} from "../request/facets_query";
+import {Datatype} from "app/common/datatypes";
+import {WikiContextAccessor} from "app/common/wiki_context";
 
 class FacetQueryBuilder {
 
@@ -54,6 +56,16 @@ class FacetQueryBuilder {
             this.query.propertyValueQueries.push(propertyValueQuery);
         }
         return this;
+    }
+
+    withTagCloudQuery(wikiContext: WikiContextAccessor): FacetQueryBuilder {
+        const tagCloudProperty = wikiContext.config.fs2gTagCloudProperty;
+        const facetValueLimit = wikiContext.config.fs2gFacetValueLimit;
+        if (tagCloudProperty === false || tagCloudProperty === '') {
+            return this;
+        }
+        const valueQuery = PropertyValueQuery.forAllValues(new Property(tagCloudProperty, Datatype.string), facetValueLimit);
+        return this.withPropertyValueQuery(valueQuery);
     }
 
     existsUnlimitedPropertyValueQuery(property: Property): boolean {
