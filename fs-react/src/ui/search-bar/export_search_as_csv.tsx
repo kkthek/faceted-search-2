@@ -1,13 +1,12 @@
-import React, {useContext, useState} from "react";
-import {Box, Link, Stack} from "@mui/material";
+import React, {Suspense, useContext, useState} from "react";
+import {Box, Link} from "@mui/material";
 import {DocumentQuery} from "app/common/request/document_query";
 import {WikiContext} from "app/index";
-import ConfirmDialogSlide, {ConfirmDialogState} from "app/util/confirm_dialog";
-import {generateAskQuery, getAskParams} from "app/util/ask_generator";
 import DateTools from "app/util/date_tools";
-import downloadURL from "app/util/file_utils";
-import {encodeParameters} from "app/util/url_encoder";
 import Client from "app/common/client";
+import {BarLoader} from "react-spinners";
+import EmptyPromise from "app/util/empty_promise";
+
 
 function ExportSearchAsCsv(prop: {
     documentQuery: DocumentQuery
@@ -15,6 +14,7 @@ function ExportSearchAsCsv(prop: {
 }) {
     const wikiContext = useContext(WikiContext);
     const exportAsCsv = wikiContext.config['fs2gExportConfiguration'] ?? false;
+    const [downloadPromise, setDownloadPromise] = useState<Promise<void>>();
     if (!exportAsCsv || exportAsCsv.length === 0) {
         return;
     }
@@ -22,8 +22,9 @@ function ExportSearchAsCsv(prop: {
     const onClick = (event: React.MouseEvent) => {
         event.preventDefault();
         const filename = `export_${DateTools.formatTimestamp(new Date())}.csv`;
-        prop.client.exportAsCsv(prop.documentQuery, filename)
+        const promise = prop.client.exportAsCsv(prop.documentQuery, filename)
             .catch(e => console.error('CSV export failed', e));
+        setDownloadPromise(promise);
     };
 
     return <Box className={'fs-export-link-box'}>
@@ -33,6 +34,9 @@ function ExportSearchAsCsv(prop: {
                   title={wikiContext.msg('fs-export-as-json')}>
                 {wikiContext.msg('fs-export-as-csv')}
             </Link>
+        {downloadPromise &&  <Suspense fallback={<BarLoader/>}>
+            <EmptyPromise emptyPromise={downloadPromise}/>
+        </Suspense>}
     </Box>;
 
 }

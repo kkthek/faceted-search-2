@@ -269,9 +269,8 @@ class EventHandler {
         this.currentDocumentsQueryBuilder.clearAllFacets();
         this.currentFacetsQueryBuilder
             .clearAllRangeQueries()
-            .clearAllPropertyValueQueries();
-
-        QueryUtils.addTagCloudValueQueryIfNecessary(this.wikiContext, this.currentFacetsQueryBuilder);
+            .clearAllPropertyValueQueries()
+            .withTagCloudQuery(this.wikiContext);
 
         this.updateExpandedFacets([]);
         this.setLoadPromise(Promise.all([

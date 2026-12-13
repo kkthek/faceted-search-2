@@ -27,16 +27,6 @@ class QueryUtils {
             .build();
 
     }
-
-    static addTagCloudValueQueryIfNecessary(wikiContext: WikiContextAccessor, facetQueryBuilder: FacetQueryBuilder): void {
-        const tagCloudProperty = wikiContext.config.fs2gTagCloudProperty;
-        const facetValueLimit = wikiContext.config.fs2gFacetValueLimit;
-        if (tagCloudProperty === false || tagCloudProperty === '') {
-            return;
-        }
-        const valueQuery = PropertyValueQuery.forAllValues(new Property(tagCloudProperty, Datatype.string), facetValueLimit);
-        facetQueryBuilder.withPropertyValueQuery(valueQuery);
-    }
 }
 
 export default QueryUtils;
