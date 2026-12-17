@@ -18,21 +18,23 @@ class GetCSVExportEndpoint extends Handler {
     public function execute(): Response {
 
         # Params parsing
-        ConfigTools::initializeServersideConfig();
         $queryParams = $this->getRequest()->getQueryParams();
         $filename = $queryParams['filename'] ?? 'export.csv';
 
         $jsonBody = $this->getRequest()->getBody();
         $documentQuery = DocumentQuery::fromJson($jsonBody);
-
         $documentQuery->limit = 10000;
 
-        $client = ConfigTools::getFacetedSearchClient();
+        ConfigTools::initializeServersideConfigForExport($documentQuery);
+
+        global $fs2gExtraPropertiesToRequest;
+        $serializer = new DocumentsResponseCsvSerializer($fs2gExtraPropertiesToRequest);
+
 
         try {
+            $client = ConfigTools::getFacetedSearchClient();
             $documentResponse = $client->requestDocuments($documentQuery);
-            $propertiesToExport = ConfigTools::getExportedCsvProperties($documentQuery);
-            $serializer = new DocumentsResponseCsvSerializer($propertiesToExport);
+
             $csv = $serializer->serialize($documentResponse);
             $response = new Response($csv);
             $response->addHeader("Content-Disposition", "attachment; filename=\"$filename\"");
