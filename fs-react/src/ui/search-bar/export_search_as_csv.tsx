@@ -19,7 +19,7 @@ function ExportSearchAsCsv(prop: {
         return;
     }
 
-    const enabled = prop.documentQuery.categoryFacets.some(category => exportAsCsv.includes(category));
+    const enabled = prop.documentQuery.categoryFacets.some(category => Object.keys(exportAsCsv).includes(category));
     if (!enabled) {
         return;
     }
