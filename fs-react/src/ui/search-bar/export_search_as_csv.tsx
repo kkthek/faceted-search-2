@@ -19,6 +19,11 @@ function ExportSearchAsCsv(prop: {
         return;
     }
 
+    const enabled = prop.documentQuery.categoryFacets.some(category => exportAsCsv.includes(category));
+    if (!enabled) {
+        return;
+    }
+
     const onClick = (event: React.MouseEvent) => {
         event.preventDefault();
         const filename = `export_${DateTools.formatTimestamp(new Date())}.csv`;

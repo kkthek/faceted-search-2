@@ -6,14 +6,14 @@ use DIQA\FacetedSearch2\ElasticSearch\ElasticSearchQueryClient;
 use DIQA\FacetedSearch2\ElasticSearch\ElasticSearchUpdateClient;
 use DIQA\FacetedSearch2\Model\Common\Datatype;
 use DIQA\FacetedSearch2\Model\Common\Property;
-use DIQA\FacetedSearch2\Model\Request\DocumentQuery;
+use DIQA\FacetedSearch2\Model\Request\BaseQuery;
 use DIQA\FacetedSearch2\Solr\SolrRequestClient;
 use DIQA\FacetedSearch2\Solr\SolrUpdateClient;
 use DIQA\FacetedSearch2\Utils\ArrayTools;
 use DIQA\FacetedSearch2\Utils\WikiTools;
 use SMW\DataTypeRegistry;
-use SMWDataItem;
 use SMW\DIProperty as SMWDIProperty;
+use SMWDataItem;
 
 class ConfigTools
 {
@@ -23,7 +23,9 @@ class ConfigTools
         global $fs2gAnnotationsInSnippet, $fs2gPromotionProperty,
                $fs2gDemotionProperty, $fs2gShowFileInOverlay,
                $fs2gExtraPropertiesToRequest;
-        $extraProperties = self::getPropertiesForAnnotations($fs2gAnnotationsInSnippet);
+
+        $allExtraProperties = ArrayTools::flatten(array_values($fs2gAnnotationsInSnippet));
+        $extraProperties = self::getPropertiesFromStrings($allExtraProperties);
         if ($fs2gPromotionProperty !== false) {
             $extraProperties[] = new Property($fs2gPromotionProperty, Datatype::BOOLEAN);
         }
@@ -50,6 +52,16 @@ class ConfigTools
         }
     }
 
+    public static function initializeServersideConfigForExport(BaseQuery $documentQuery): void
+    {
+        global $fs2gNamespacesToShow;
+        $allowedNamespaces = ConfigTools::getAllowedNamespaces();
+        $fs2gNamespacesToShow = array_intersect($fs2gNamespacesToShow, $allowedNamespaces);
+
+        global $fs2gExtraPropertiesToRequest;
+        $fs2gExtraPropertiesToRequest = self::getExportedCsvProperties($documentQuery);
+    }
+
     public static function getAllowedNamespaces(): array
     {
         global $fs2gNamespaceConstraint, $fs2gNamespacesToShow;
@@ -70,7 +82,7 @@ class ConfigTools
         return array_unique($allowedNamespaces);
     }
 
-    public static function getExportedCsvProperties(DocumentQuery $query): array
+    private static function getExportedCsvProperties(BaseQuery $query): array
     {
         global $fs2gExportConfiguration;
         $propertiesToExport = [];
@@ -83,14 +95,13 @@ class ConfigTools
                 $propertiesToExport = array_merge($propertiesToExport, $properties);
             }
         }
-        return array_unique($propertiesToExport);
+        $propertiesToExport = array_unique($propertiesToExport);
+        return self::getPropertiesFromStrings($propertiesToExport);
     }
 
-    public static function getPropertiesForAnnotations($fs2gAnnotationsInSnippet): array
+    private static function getPropertiesFromStrings($allExtraProperties): array
     {
-
         $result = [];
-        $allExtraProperties = ArrayTools::flatten(array_values($fs2gAnnotationsInSnippet));
         foreach ($allExtraProperties as $property) {
             $smwProperty = SMWDIProperty::newFromUserLabel($property);
             $typeId = $smwProperty->findPropertyValueType();
