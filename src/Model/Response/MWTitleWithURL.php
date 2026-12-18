@@ -8,7 +8,7 @@ class MWTitleWithURL extends MWTitle {
     public string $url;
 
 
-    public function __construct(string $title, string $displayTitle, string $url)
+    public function __construct(string $title, ?string $displayTitle, string $url)
     {
         parent::__construct($title, $displayTitle);
         $this->url = $url;

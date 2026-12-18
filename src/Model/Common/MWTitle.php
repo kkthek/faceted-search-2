@@ -6,17 +6,17 @@ use DIQA\FacetedSearch2\Utils\WikiTools;
 class MWTitle {
 
     public string $title;
-    public string $displayTitle;
+    public ?string $displayTitle;
 
     /**
      * MWTitle constructor.
      * @param string $title
-     * @param string $displayTitle
+     * @param ?string $displayTitle
      */
-    public function __construct(string $title, string $displayTitle)
+    public function __construct(string $title, ?string $displayTitle)
     {
         $this->title = $title;
-        $this->displayTitle = WikiTools::stripHtml($displayTitle);
+        $this->displayTitle = WikiTools::stripHtml($displayTitle ?? $title);
     }
 
     /**
